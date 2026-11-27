@@ -1,0 +1,1774 @@
+```html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ОГЭ 2027" />
+  <meta name="theme-color" content="#07090f" />
+  <title>ОГЭ 2027 · Cyber Bento</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-app: #07090f;
+      --bg-card: #111623;
+      --border-card: rgba(255, 255, 255, 0.08);
+      --math: #00e5ff;
+      --rus: #ff2e93;
+      --phys: #a855f7;
+      --chem: #00f59b;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-app);
+      color: #f8fafc;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      overscroll-behavior-y: none;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .font-display { font-family: 'Space Grotesk', 'Inter', sans-serif; }
+    .font-mono-num { font-family: 'JetBrains Mono', monospace; }
+
+    .app-shell {
+      max-width: 460px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(0, 229, 255, 0.09), transparent 38%),
+        radial-gradient(circle at 88% 8%, rgba(168, 85, 247, 0.09), transparent 36%),
+        var(--bg-app);
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: calc(92px + env(safe-area-inset-bottom));
+      position: relative;
+    }
+
+    /* Bento Cards */
+    .bento-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 20px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    }
+
+    .bento-surface {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 14px;
+    }
+
+    /* Subject Glows */
+    .glow-math { border-color: rgba(0, 229, 255, 0.35); box-shadow: 0 0 24px rgba(0, 229, 255, 0.10); }
+    .glow-rus  { border-color: rgba(255, 46, 147, 0.35); box-shadow: 0 0 24px rgba(255, 46, 147, 0.10); }
+    .glow-phys { border-color: rgba(168, 85, 247, 0.35); box-shadow: 0 0 24px rgba(168, 85, 247, 0.10); }
+    .glow-chem { border-color: rgba(0, 245, 155, 0.35); box-shadow: 0 0 24px rgba(0, 245, 155, 0.10); }
+
+    /* Filter Chips */
+    .subj-chip {
+      min-height: 40px;
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.03);
+      color: #64748b;
+      transition: all 0.18s ease;
+      cursor: pointer;
+    }
+
+    .subj-chip.active-math { background: rgba(0, 229, 255, 0.14); color: #00e5ff; border-color: rgba(0, 229, 255, 0.45); }
+    .subj-chip.active-rus  { background: rgba(255, 46, 147, 0.14); color: #ff2e93; border-color: rgba(255, 46, 147, 0.45); }
+    .subj-chip.active-phys { background: rgba(168, 85, 247, 0.16); color: #c084fc; border-color: rgba(168, 85, 247, 0.5); }
+    .subj-chip.active-chem { background: rgba(0, 245, 155, 0.14); color: #00f59b; border-color: rgba(0, 245, 155, 0.45); }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 460px;
+      background: rgba(10, 13, 22, 0.9);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 8px 10px calc(10px + env(safe-area-inset-bottom));
+      z-index: 40;
+    }
+
+    .nav-btn {
+      min-height: 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      border-radius: 12px;
+      color: #64748b;
+      font-size: 11px;
+      font-weight: 600;
+      transition: all 0.18s ease;
+      cursor: pointer;
+    }
+
+    .nav-btn.active {
+      color: #00e5ff;
+      background: rgba(0, 229, 255, 0.10);
+    }
+
+    /* Calendar Grid Cell */
+    .cal-cell {
+      aspect-ratio: 1 / 1.08;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.02);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 5px 2px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .cal-cell:active { transform: scale(0.93); }
+    .cal-cell.is-selected { border-color: #00e5ff; box-shadow: 0 0 12px rgba(0, 229, 255, 0.3); background: rgba(0, 229, 255, 0.08); }
+    .cal-cell.is-today { border-color: rgba(255, 255, 255, 0.35); }
+    .cal-cell.is-done { background: rgba(0, 245, 155, 0.12); border-color: rgba(0, 245, 155, 0.4); }
+
+    /* Bottom Toast with Undo */
+    .toast-bar {
+      position: fixed;
+      bottom: calc(82px + env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      width: calc(100% - 28px);
+      max-width: 432px;
+      background: #151c2e;
+      border: 1px solid rgba(0, 229, 255, 0.4);
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 70;
+    }
+
+    .toast-bar.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Drawer Modal for Skipped Topics */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 6, 12, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 60;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+      padding-bottom: calc(14px + env(safe-area-inset-bottom));
+    }
+
+    .drawer-backdrop.open { display: flex; }
+
+    .drawer-sheet {
+      width: 100%;
+      max-width: 440px;
+      max-height: 78vh;
+      overflow-y: auto;
+      background: #111623;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- TOP HEADER -->
+    <header class="sticky top-0 z-30 px-4 pt-3 pb-3 bg-[#07090f]/88 backdrop-blur-xl border-b border-white/[0.07]">
+      <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#00e5ff] to-[#a855f7] flex items-center justify-center shadow-lg shadow-cyan-500/20">
+            <span class="font-display font-bold text-[#07090f] text-sm">27</span>
+          </div>
+          <div>
+            <h1 class="font-display font-bold text-lg leading-none tracking-tight text-white">ОГЭ 2027</h1>
+            <p class="text-[11px] text-slate-400 font-medium mt-0.5">Cyber Bento · Личный план</p>
+          </div>
+        </div>
+
+        <!-- Days Countdown Pill -->
+        <div class="px-3 py-1.5 rounded-xl bg-[#111623] border border-white/[0.09] flex items-center gap-1.5">
+          <span class="text-[11px] text-slate-400 font-medium">До ОГЭ:</span>
+          <span id="daysToExam" class="font-mono-num text-sm font-bold text-[#00e5ff]">180</span>
+          <span class="text-[11px] text-slate-400">дн.</span>
+        </div>
+      </div>
+
+      <!-- 4 SUBJECT FILTER CHIPS -->
+      <div class="grid grid-cols-4 gap-2" id="topSubjectFilters">
+        <button class="subj-chip" data-subj="math">Мат</button>
+        <button class="subj-chip" data-subj="rus">Рус</button>
+        <button class="subj-chip" data-subj="phys">Физ</button>
+        <button class="subj-chip" data-subj="chem">Хим</button>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="px-4 pt-3.5">
+      <!-- ==================== TAB 1: СЕГОДНЯ ==================== -->
+      <section id="tab-today" class="space-y-3.5">
+        <!-- Date Navigation Header -->
+        <div class="bento-card p-3 flex items-center justify-between gap-2">
+          <button id="prevDayBtn" class="w-11 h-11 rounded-xl bg-white/[0.04] border border-white/[0.08] text-slate-200 font-bold flex items-center justify-center active:scale-95 transition" aria-label="Предыдущий день">←</button>
+          <div class="text-center min-w-0 flex-1">
+            <div id="todayPreStartBadge" class="hidden inline-block mb-1 px-2.5 py-0.5 rounded-full bg-[#00e5ff]/15 border border-[#00e5ff]/35 text-[10px] font-bold text-[#00e5ff]">
+              🚀 Старт в понедельник
+            </div>
+            <div id="todayDateTitle" class="font-display font-bold text-base text-white truncate">Понедельник, 30 ноя</div>
+            <button id="jumpTodayBtn" class="text-[11px] font-semibold text-[#00e5ff] mt-0.5">Вернуться к сегодня</button>
+          </div>
+          <button id="nextDayBtn" class="w-11 h-11 rounded-xl bg-white/[0.04] border border-white/[0.08] text-slate-200 font-bold flex items-center justify-center active:scale-95 transition" aria-label="Следующий день">→</button>
+        </div>
+
+        <!-- Bento Focus Timer Card -->
+        <div class="bento-card p-3.5 flex items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-[#00e5ff]"></span>
+              <span id="timerModeLabel" class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Фокус · Будни (30 мин)</span>
+            </div>
+            <div id="timerDisplay" class="font-mono-num text-3xl font-bold tracking-tight text-white mt-0.5">30:00</div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="timerToggleBtn" class="min-h-[44px] px-4 rounded-xl bg-[#00e5ff] text-[#07090f] font-bold text-xs shadow-lg shadow-cyan-500/20 active:scale-95 transition flex items-center gap-1.5">
+              <span id="timerBtnIcon">▶</span>
+              <span id="timerBtnText">Старт</span>
+            </button>
+            <button id="timerResetBtn" class="w-11 h-11 rounded-xl bg-white/[0.05] border border-white/[0.09] text-slate-300 flex items-center justify-center active:scale-95 transition" title="Сбросить таймер">↺</button>
+          </div>
+        </div>
+
+        <!-- Main Today Topic Card -->
+        <div id="todayCardContainer"></div>
+
+        <!-- Shift Schedule Bento Control -->
+        <div class="bento-card p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-slate-300">Корректировка графика</span>
+            <div id="shiftPillWrap" class="hidden flex items-center gap-1.5">
+              <span id="shiftPillText" class="text-[11px] font-mono-num font-bold px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-500/35 text-amber-300">Сдвиг: +1 дн.</span>
+              <button id="unshiftBtn" class="min-w-[34px] min-h-[28px] px-2 rounded-lg bg-white/[0.07] border border-white/10 text-xs font-mono-num font-bold text-slate-200 active:scale-95 transition" title="Вернуть на 1 день назад">-1</button>
+            </div>
+          </div>
+          <button id="shiftScheduleBtn" class="w-full min-h-[46px] px-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 hover:border-amber-400/40 text-xs font-semibold text-slate-200 active:scale-[0.98] transition flex items-center justify-center gap-2">
+            <span>⏩ Не успел вчера? Сдвинуть график (+1 день)</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: КАЛЕНДАРЬ ==================== -->
+      <section id="tab-calendar" class="hidden space-y-3.5">
+        <div class="bento-card p-4">
+          <div class="flex items-center justify-between mb-3.5">
+            <button id="calPrevMonth" class="w-11 h-11 rounded-xl bg-white/[0.05] border border-white/[0.09] text-slate-200 flex items-center justify-center active:scale-95">←</button>
+            <div class="text-center">
+              <h2 id="calMonthTitle" class="font-display font-bold text-base text-white">Декабрь 2026</h2>
+              <button id="openSkippedBtn" class="text-[11px] font-semibold text-amber-400 mt-0.5">Пропущенные (0)</button>
+            </div>
+            <button id="calNextMonth" class="w-11 h-11 rounded-xl bg-white/[0.05] border border-white/[0.09] text-slate-200 flex items-center justify-center active:scale-95">→</button>
+          </div>
+
+          <div class="grid grid-cols-7 gap-1.5 text-center text-[11px] font-semibold text-slate-500 mb-2">
+            <div>Пн</div><div>Вт</div><div>Ср</div><div>Чт</div><div>Пт</div>
+            <div class="text-purple-400">Сб</div><div class="text-amber-400">Вс</div>
+          </div>
+
+          <div id="calendarGrid" class="grid grid-cols-7 gap-1.5"></div>
+
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5 mt-4 pt-3 border-t border-white/[0.07] text-[11px] text-slate-400">
+            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-[#00e5ff]"></span>Мат</span>
+            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-[#ff2e93]"></span>Рус</span>
+            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-[#a855f7]"></span>Физ</span>
+            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-[#00f59b]"></span>Хим</span>
+            <span class="flex items-center gap-1 text-amber-400">★ Пробник</span>
+          </div>
+        </div>
+
+        <!-- Selected Day Detail Card Below Grid -->
+        <div id="calendarSelectedCard"></div>
+      </section>
+
+      <!-- ==================== TAB 3: ПРОБНИКИ ==================== -->
+      <section id="tab-mocks" class="hidden space-y-3.5">
+        <!-- Subject Progress Bento Grid -->
+        <div class="bento-card p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="font-display font-bold text-sm text-white">Прогресс по темам</h2>
+            <span id="overallProgressBadge" class="font-mono-num text-xs font-bold text-[#00f59b]">0%</span>
+          </div>
+          <div id="subjectProgressBars" class="space-y-2.5"></div>
+        </div>
+
+        <!-- Add Mock Form -->
+        <div class="bento-card p-4 space-y-3">
+          <h2 class="font-display font-bold text-base text-white">Записать пробник</h2>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">Предмет</label>
+              <select id="mockSubject" class="w-full min-h-[44px] px-3 rounded-xl bg-[#0b0f19] border border-white/10 text-sm text-white outline-none focus:border-[#00e5ff]">
+                <option value="math">Математика (31)</option>
+                <option value="rus">Русский (37)</option>
+                <option value="phys">Физика (39)</option>
+                <option value="chem">Химия (38)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">Первичный балл</label>
+              <input id="mockScore" type="number" min="0" max="39" placeholder="Напр. 24" class="w-full min-h-[44px] px-3 rounded-xl bg-[#0b0f19] border border-white/10 text-sm font-mono-num text-white outline-none focus:border-[#00e5ff]" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5 items-end">
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">Дата</label>
+              <input id="mockDate" type="date" class="w-full min-h-[44px] px-3 rounded-xl bg-[#0b0f19] border border-white/10 text-sm text-white outline-none focus:border-[#00e5ff]" />
+            </div>
+            <button id="addMockBtn" class="min-h-[44px] px-4 rounded-xl bg-[#00e5ff] text-[#07090f] font-bold text-sm active:scale-95 transition">
+              + Добавить
+            </button>
+          </div>
+          <p id="mockGradePreview" class="text-xs text-slate-400 font-medium min-h-[16px]"></p>
+        </div>
+
+        <!-- SVG Line Chart -->
+        <div class="bento-card p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-display font-bold text-sm text-white">Динамика баллов</h3>
+            <div class="flex gap-1" id="chartFilterBtns">
+              <button class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#00e5ff] text-[#07090f]" data-chart-subj="math">Мат</button>
+              <button class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white/[0.05] text-slate-400" data-chart-subj="rus">Рус</button>
+              <button class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white/[0.05] text-slate-400" data-chart-subj="phys">Физ</button>
+              <button class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white/[0.05] text-slate-400" data-chart-subj="chem">Хим</button>
+            </div>
+          </div>
+          <div id="mockChartContainer" class="w-full h-40 bento-surface p-2 flex items-center justify-center"></div>
+        </div>
+
+        <!-- Logged Mocks List -->
+        <div class="space-y-2">
+          <h3 class="font-display font-bold text-sm text-slate-300 px-1">История пробников</h3>
+          <div id="mockHistoryList" class="space-y-2"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: БАЗА PDF ==================== -->
+      <section id="tab-library" class="hidden space-y-3.5">
+        <div class="bento-card p-3.5 space-y-3">
+          <input id="libSearch" type="text" placeholder="Поиск PDF (например: Шины, №15, Оптика)..." class="w-full min-h-[44px] px-3.5 rounded-xl bg-[#0b0f19] border border-white/10 text-sm text-white placeholder-slate-500 outline-none focus:border-[#00e5ff]" />
+          <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5" id="libFilterChips">
+            <button class="min-h-[36px] px-3.5 rounded-xl text-xs font-bold bg-[#00e5ff] text-[#07090f] shrink-0" data-lib-filter="all">Все</button>
+            <button class="min-h-[36px] px-3.5 rounded-xl text-xs font-bold bg-white/[0.05] text-slate-300 shrink-0" data-lib-filter="math">Математика</button>
+            <button class="min-h-[36px] px-3.5 rounded-xl text-xs font-bold bg-white/[0.05] text-slate-300 shrink-0" data-lib-filter="rus">Русский</button>
+            <button class="min-h-[36px] px-3.5 rounded-xl text-xs font-bold bg-white/[0.05] text-slate-300 shrink-0" data-lib-filter="phys">Физика</button>
+            <button class="min-h-[36px] px-3.5 rounded-xl text-xs font-bold bg-white/[0.05] text-slate-300 shrink-0" data-lib-filter="chem">Химия</button>
+          </div>
+        </div>
+
+        <div id="libraryList" class="space-y-2"></div>
+      </section>
+    </main>
+
+    <!-- FIXED BOTTOM TAB BAR -->
+    <nav class="bottom-nav">
+      <div class="grid grid-cols-4 gap-1" id="bottomNav">
+        <button class="nav-btn active" data-tab="today">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span>Сегодня</span>
+        </button>
+        <button class="nav-btn" data-tab="calendar">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+          <span>Календарь</span>
+        </button>
+        <button class="nav-btn" data-tab="mocks">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+          </svg>
+          <span>Пробники</span>
+        </button>
+        <button class="nav-btn" data-tab="library">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" />
+          </svg>
+          <span>База PDF</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- SKIPPED TOPICS DRAWER -->
+  <div id="skippedDrawer" class="drawer-backdrop">
+    <div class="drawer-sheet space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="font-display font-bold text-base text-white">Пропущенные темы</h2>
+        <button id="closeSkippedDrawer" class="w-9 h-9 rounded-xl bg-white/[0.06] text-slate-300 flex items-center justify-center">✕</button>
+      </div>
+      <div id="skippedList" class="space-y-2"></div>
+    </div>
+  </div>
+
+  <!-- TOAST BAR WITH UNDO -->
+  <div id="toastBar" class="toast-bar">
+    <span id="toastText" class="text-xs font-semibold text-slate-100 leading-snug"></span>
+    <button id="toastUndoBtn" class="hidden shrink-0 px-3 py-1.5 rounded-lg bg-[#00e5ff]/15 border border-[#00e5ff]/40 text-[#00e5ff] text-xs font-bold active:scale-95">Отменить</button>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. CONSTANTS & SUBJECT METADATA
+    // =========================================================================
+    const BASE_START_DATE = '2026-11-30'; // Пн, 30 ноября 2026
+    const END_DATE        = '2027-05-31';
+    const EXAM_DATE       = '2027-05-25';
+    const STORAGE_KEY     = 'oge2027_cyber_bento_v2';
+    const TG_BASE         = 'https://t.me/c/5794146943/';
+
+    const SUBJECTS = {
+      math: {
+        id: 'math', name: 'Математика', short: 'Мат',
+        color: '#00e5ff', glowClass: 'glow-math',
+        badgeStyle: 'background:rgba(0,229,255,0.14);color:#00e5ff;border-color:rgba(0,229,255,0.4);',
+        maxScore: 31, scale: { 5: 22, 4: 15, 3: 8 }
+      },
+      rus: {
+        id: 'rus', name: 'Русский', short: 'Рус',
+        color: '#ff2e93', glowClass: 'glow-rus',
+        badgeStyle: 'background:rgba(255,46,147,0.14);color:#ff2e93;border-color:rgba(255,46,147,0.4);',
+        maxScore: 37, scale: { 5: 29, 4: 23, 3: 15 }
+      },
+      phys: {
+        id: 'phys', name: 'Физика', short: 'Физ',
+        color: '#a855f7', glowClass: 'glow-phys',
+        badgeStyle: 'background:rgba(168,85,247,0.16);color:#c084fc;border-color:rgba(168,85,247,0.45);',
+        maxScore: 39, scale: { 5: 30, 4: 20, 3: 10 }
+      },
+      chem: {
+        id: 'chem', name: 'Химия', short: 'Хим',
+        color: '#00f59b', glowClass: 'glow-chem',
+        badgeStyle: 'background:rgba(0,245,155,0.14);color:#00f59b;border-color:rgba(0,245,155,0.4);',
+        maxScore: 38, scale: { 5: 31, 4: 21, 3: 10 }
+      }
+    };
+
+    const MONTHS_RU  = ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+    const MONTHS_GEN = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+    const DAYS_RU    = ['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'];
+
+    // =========================================================================
+    // 2. COMPLETE VERIFIED TELEGRAM PDF LIBRARY (NO ID 21!)
+    // =========================================================================
+    const LIBRARY_PDFS = [
+      // Математика
+      { id: 8,   s: 'math', t: 'Алгебра с нуля.pdf' },
+      { id: 9,   s: 'math', t: 'ВСЕ ТИПЫ №18.pdf' },
+      { id: 10,  s: 'math', t: 'ВСЕ №11 из ФИПИ.pdf' },
+      { id: 11,  s: 'math', t: 'ВСЕ №15 из ФИПИ + ответы.pdf' },
+      { id: 12,  s: 'math', t: 'ВСЕ типы №1-5 ФИПИ Деревни + ответы.pdf' },
+      { id: 13,  s: 'math', t: 'Вариант 1 Часть 1.pdf' },
+      { id: 14,  s: 'math', t: 'Вариант 1 Часть 2.pdf' },
+      { id: 15,  s: 'math', t: 'Вариант 2 Часть 1.pdf' },
+      { id: 16,  s: 'math', t: 'Вариант 2 Часть 2.pdf' },
+      { id: 17,  s: 'math', t: 'Все задания №15 из ФИПИ (доп).pdf' },
+      { id: 18,  s: 'math', t: 'Все новые задания ОГЭ матем.pdf' },
+      { id: 19,  s: 'math', t: 'Все типы №13 + ответы.pdf' },
+      { id: 20,  s: 'math', t: 'Все типы №24 из ФИПИ + ответы.pdf' },
+      { id: 22,  s: 'math', t: 'Все №1-5 из ФИПИ Шины.pdf' },
+      { id: 23,  s: 'math', t: 'Все №1-5 из ФИПИ Квартиры + ответы.pdf' },
+      { id: 24,  s: 'math', t: 'Все №1-5 из ФИПИ Листы бумаги.pdf' },
+      { id: 25,  s: 'math', t: 'Все №1-5 из ФИПИ Печи + ответы.pdf' },
+      { id: 26,  s: 'math', t: 'Все №1-5 из ФИПИ Участки + ответы.pdf' },
+      { id: 27,  s: 'math', t: 'Все №10 из ФИПИ с ответами.pdf' },
+      { id: 28,  s: 'math', t: 'Все №12 из ФИПИ.pdf' },
+      { id: 29,  s: 'math', t: 'Все №14 из ФИПИ.pdf' },
+      { id: 30,  s: 'math', t: 'Все №17 из ФИПИ + ответы.pdf' },
+      { id: 31,  s: 'math', t: 'Все №19 из ФИПИ + ответы.pdf' },
+      { id: 32,  s: 'math', t: 'Все №20 из ФИПИ + ответы.pdf' },
+      { id: 33,  s: 'math', t: 'Все №21 из ФИПИ + ответы.pdf' },
+      { id: 34,  s: 'math', t: 'Все №22 из ФИПИ + ответы.pdf' },
+      { id: 35,  s: 'math', t: 'Все №23 из ФИПИ + ответы.pdf' },
+      { id: 36,  s: 'math', t: 'Все №6 из ФИПИ + ответы.pdf' },
+      { id: 37,  s: 'math', t: 'Все №7 ФИПИ + ответы.pdf' },
+      { id: 38,  s: 'math', t: 'Все №8 из ФИПИ + ответы.pdf' },
+      { id: 39,  s: 'math', t: 'Все №9 из ФИПИ + ответы.pdf' },
+      { id: 40,  s: 'math', t: 'Все задания №16 из банка ФИПИ + ответы.pdf' },
+      { id: 41,  s: 'math', t: 'Все новые задания из банка ФИПИ + ответы.pdf' },
+      { id: 42,  s: 'math', t: 'Все №1-5 из ФИПИ Минуты и ГБ + ответы.pdf' },
+      { id: 43,  s: 'math', t: 'Демонстрационный вариант ОГЭ 2027 математика.pdf' },
+      { id: 44,  s: 'math', t: 'МА-9 ОГЭ 2027 ДЕМО.pdf' },
+      { id: 45,  s: 'math', t: 'Ответы Вариант 1 Часть 1.pdf' },
+      { id: 46,  s: 'math', t: 'Ответы Вариант 1 Часть 2.pdf' },
+      { id: 47,  s: 'math', t: 'Ответы Вариант 2 Часть 1.pdf' },
+      { id: 48,  s: 'math', t: 'Ответы Вариант 2 Часть 2.pdf' },
+      { id: 49,  s: 'math', t: 'Памятка графики №22.pdf' },
+      { id: 50,  s: 'math', t: 'РТ Теорема синусов.pdf' },
+      { id: 51,  s: 'math', t: 'РТ Предбанник Задания №10, 11, 14, 18.pdf' },
+      { id: 52,  s: 'math', t: 'Рабочая тетрадь №17.pdf' },
+      { id: 53,  s: 'math', t: 'Сборник вариантов ОГЭ 2027 Дмитрия Купера.pdf' },
+      { id: 55,  s: 'math', t: 'Шпаргалка №1-5 новая.pdf' },
+      { id: 56,  s: 'math', t: 'Шпора ОГЭ Математика.pdf' },
+      { id: 58,  s: 'math', t: 'Площади ОГЭ по математике.pdf' },
+      { id: 59,  s: 'math', t: 'Шпора по площадям.pdf' },
+
+      // Химия
+      { id: 60,  s: 'chem', t: 'ВСЕ свойства простых веществ.pdf' },
+      { id: 61,  s: 'chem', t: 'ВСЕ №10 из ФИПИ + ответы.pdf' },
+      { id: 62,  s: 'chem', t: 'ВСЕ №16 из ФИПИ + ответы.pdf' },
+      { id: 63,  s: 'chem', t: 'ВСЕ №21 из ФИПИ + ответы.pdf' },
+      { id: 64,  s: 'chem', t: 'ВСЕ №8 из ФИПИ + ответы.pdf' },
+      { id: 65,  s: 'chem', t: 'ВСЕ №9 из ФИПИ + ответы.pdf' },
+      { id: 66,  s: 'chem', t: 'ВСЯ химия 8 класса + бонус.pdf' },
+      { id: 67,  s: 'chem', t: 'Все задачи на ОГЭ.pdf' },
+      { id: 68,  s: 'chem', t: 'Вся неорганика для ОГЭ.pdf' },
+      { id: 69,  s: 'chem', t: 'ДЕМОВЕРСИЯ ОГЭ-2027 ХИМИЯ.pdf' },
+      { id: 70,  s: 'chem', t: 'КЗ вся неорганика.pdf' },
+      { id: 71,  s: 'chem', t: 'Качественные реакции на ОГЭ.pdf' },
+      { id: 72,  s: 'chem', t: 'Кислые соли.pdf' },
+      { id: 73,  s: 'chem', t: 'Общая химия для ОГЭ.pdf' },
+      { id: 74,  s: 'chem', t: 'ПОЛНЫЙ РАЗБОР ДЕМО ОГЭ 2027 ПО ХИМИИ.pdf' },
+      { id: 75,  s: 'chem', t: 'Переход по УХР.pdf' },
+      { id: 78,  s: 'chem', t: 'Практика вебинара неорганика.pdf' },
+      { id: 79,  s: 'chem', t: 'Пробник (сентябрь).pdf' },
+      { id: 80,  s: 'chem', t: 'Пробный вариант.pdf' },
+      { id: 81,  s: 'chem', t: 'РИО и ОВР.pdf' },
+      { id: 82,  s: 'chem', t: 'РТ - задание №1.pdf' },
+      { id: 83,  s: 'chem', t: 'РТ вся неорганика.pdf' },
+      { id: 85,  s: 'chem', t: 'С чего начать (задания №1-3).pdf' },
+      { id: 87,  s: 'chem', t: 'Шпора для ОГЭ по химии 2026.pdf' },
+      { id: 88,  s: 'chem', t: 'Шпаргалки Химия.pdf' },
+
+      // Физика
+      { id: 95,  s: 'phys', t: 'Алгоритм построения лучей.pdf' },
+      { id: 96,  s: 'phys', t: 'Алгоритм решения задач на силы.pdf' },
+      { id: 97,  s: 'phys', t: 'ВСЕ НОВЫЕ ЗАДАНИЯ ОГЭ-26.pdf' },
+      { id: 98,  s: 'phys', t: 'Вариант из сложных.pdf' },
+      { id: 100, s: 'phys', t: 'Все лабы для ОГЭ.pdf' },
+      { id: 101, s: 'phys', t: 'Все про ядерку.pdf' },
+      { id: 102, s: 'phys', t: 'Все типы заданий 15.pdf' },
+      { id: 107, s: 'phys', t: 'Все формулы для ОГЭ 2027.pdf' },
+      { id: 110, s: 'phys', t: 'Все задачи линии 19 для ОГЭ по физике.pdf' },
+      { id: 111, s: 'phys', t: 'Все прототипы 21 линии для ОГЭ.pdf' },
+      { id: 112, s: 'phys', t: 'Все прототипы 22 линии для ОГЭ.pdf' },
+      { id: 113, s: 'phys', t: 'Все формулы для ОГЭ 2027 шпора.pdf' },
+      { id: 114, s: 'phys', t: 'Вспомнить все 7 кл.pdf' },
+      { id: 115, s: 'phys', t: 'Вспомнить все 8 кл.pdf' },
+      { id: 116, s: 'phys', t: 'Вспомнить все 9 кл.pdf' },
+      { id: 117, s: 'phys', t: 'Вся теория по физике за 8 класс.pdf' },
+      { id: 121, s: 'phys', t: 'Динамика для ОГЭ.pdf' },
+      { id: 124, s: 'phys', t: 'Задания на методы научного познания.pdf' },
+      { id: 125, s: 'phys', t: 'Задачи на магнетизм.pdf' },
+      { id: 126, s: 'phys', t: 'Законы сохранения для ОГЭ.pdf' },
+      { id: 131, s: 'phys', t: 'Квантовые явления Работа с текстом.pdf' },
+      { id: 132, s: 'phys', t: 'Кинематика ОГЭ.pdf' },
+      { id: 135, s: 'phys', t: 'ЛАБОРАТОРНЫЕ РАБОТЫ для ОГЭ 2027.pdf' },
+      { id: 136, s: 'phys', t: 'ЛШ. Оптика. Класс.pdf' },
+      { id: 137, s: 'phys', t: 'ЛШ. Оптика. Конспект.pdf' },
+      { id: 138, s: 'phys', t: 'ЛШ. Ток. Класс.pdf' },
+      { id: 139, s: 'phys', t: 'ЛШ. Ток. Конспект.pdf' },
+      { id: 140, s: 'phys', t: 'Математика в физике ОГЭ.pdf' },
+      { id: 141, s: 'phys', t: 'Механические явления.pdf' },
+      { id: 142, s: 'phys', t: 'Набор задач по квантам.pdf' },
+      { id: 143, s: 'phys', t: 'Набор задач по оптике.pdf' },
+      { id: 144, s: 'phys', t: 'ОГЭ Тепловая физика.pdf' },
+      { id: 145, s: 'phys', t: 'ОГЭ Электричество.pdf' },
+      { id: 146, s: 'phys', t: 'ОГЭ Механика.pdf' },
+      { id: 162, s: 'phys', t: 'ОГЭ физика 20 с кодами ФИПИ.pdf' },
+      { id: 166, s: 'phys', t: 'Обзор демоверсии ОГЭ по физике 2027.pdf' },
+      { id: 174, s: 'phys', t: 'Практика по всем темам тепловой физики.pdf' },
+      { id: 176, s: 'phys', t: 'Приборы для ОГЭ 2027.pdf' },
+      { id: 177, s: 'phys', t: 'Пример пробника ОГЭ.pdf' },
+      { id: 178, s: 'phys', t: 'Пробник ОГЭ от Азата.pdf' },
+      { id: 182, s: 'phys', t: 'Реальный вариант №4.pdf' },
+      { id: 183, s: 'phys', t: 'Самые сложные задачи из Камезеевой.pdf' },
+      { id: 184, s: 'phys', t: 'Самые сложные задачи по электричеству.pdf' },
+      { id: 185, s: 'phys', t: 'Сборник 10 Вариантов.pdf' },
+      { id: 186, s: 'phys', t: 'Сборник Вариантов Физика ОГЭ.pdf' },
+      { id: 190, s: 'phys', t: 'Статика и гидростатика для ОГЭ.pdf' },
+      { id: 195, s: 'phys', t: 'Теория по геометрической оптике.pdf' },
+      { id: 196, s: 'phys', t: 'Тепловая физика для ОГЭ.pdf' },
+      { id: 199, s: 'phys', t: 'ФИ-9 ОГЭ 2027 ДЕМО.pdf' },
+      { id: 200, s: 'phys', t: 'ФИ-9 ОГЭ 2027 КОДИФ.pdf' },
+      { id: 204, s: 'phys', t: 'Шпаргалка ОГЭ 1 часть.pdf' },
+      { id: 205, s: 'phys', t: 'Шпора про силы для ОГЭ.pdf' },
+      { id: 208, s: 'phys', t: 'Шпоры по физике 7-9 классы.pdf' },
+      { id: 209, s: 'phys', t: 'Экспериментальные задания Методология науки.pdf' },
+      { id: 210, s: 'phys', t: 'Электромагнитные явления.pdf' },
+      { id: 211, s: 'phys', t: 'Ядерная физика для ОГЭ.pdf' },
+
+      // Русский
+      { id: 212, s: 'rus', t: '10 пробных вариантов ИС.pdf' },
+      { id: 213, s: 'rus', t: '15 текстов для чтения Задание №1.pdf' },
+      { id: 214, s: 'rus', t: '30 вариантов монолога ИС.pdf' },
+      { id: 216, s: 'rus', t: 'ВСЕ ЗАДАНИЯ 8.pdf' },
+      { id: 217, s: 'rus', t: 'ВСЕ НОВЫЕ ЗАДАНИЯ БАНКА ФИПИ.pdf' },
+      { id: 218, s: 'rus', t: 'Весь русский язык за 8 класс за ОДИН урок.pdf' },
+      { id: 219, s: 'rus', t: 'Все задания №2 вар. 1-10.pdf' },
+      { id: 220, s: 'rus', t: 'Все задания №2-3 из банка ФИПИ.pdf' },
+      { id: 221, s: 'rus', t: 'Все задания №4 из банка ФИПИ.pdf' },
+      { id: 222, s: 'rus', t: 'Все задания №5 из банка ФИПИ.pdf' },
+      { id: 223, s: 'rus', t: 'Все задания №6 из банка ФИПИ.pdf' },
+      { id: 224, s: 'rus', t: 'Все задания №7 из банка ФИПИ.pdf' },
+      { id: 225, s: 'rus', t: 'Все задания №9 из банка ФИПИ.pdf' },
+      { id: 227, s: 'rus', t: 'Вся орфография.pdf' },
+      { id: 228, s: 'rus', t: 'Вся пунктуация для ОГЭ.pdf' },
+      { id: 229, s: 'rus', t: 'Вся орфография для ОГЭ (Настя Гласная).pdf' },
+      { id: 230, s: 'rus', t: 'Вся пунктуация для ОГЭ (Настя Гласная).pdf' },
+      { id: 231, s: 'rus', t: 'Грамматическая основа.pdf' },
+      { id: 232, s: 'rus', t: 'Демоверсия ИС-2027.pdf' },
+      { id: 233, s: 'rus', t: 'Демоверсия ОГЭ-2027.pdf' },
+      { id: 234, s: 'rus', t: 'Запоминаем ударения.pdf' },
+      { id: 235, s: 'rus', t: 'КЗ СПП.pdf' },
+      { id: 236, s: 'rus', t: 'Как получить зачёт на ИС.pdf' },
+      { id: 238, s: 'rus', t: 'Кодификатор ОГЭ русский.pdf' },
+      { id: 239, s: 'rus', t: 'Конспект Средства выразительности и Лексика.pdf' },
+      { id: 240, s: 'rus', t: 'Конструктор сочинения ОГЭ.pdf' },
+      { id: 241, s: 'rus', t: 'Корни-омонимы.pdf' },
+      { id: 242, s: 'rus', t: 'Лексический анализ текста.pdf' },
+      { id: 243, s: 'rus', t: 'Новые изложения Настя Гласная.pdf' },
+      { id: 246, s: 'rus', t: 'Обзор ОГЭ по русскому.pdf' },
+      { id: 247, s: 'rus', t: 'Принципы написания сочинения 13.3 на максимум.pdf' },
+      { id: 248, s: 'rus', t: 'Пробник Итогового собеседования.pdf' },
+      { id: 249, s: 'rus', t: 'Пробник по русскому.pdf' },
+      { id: 250, s: 'rus', t: 'Пунктуация в сложном предложении.pdf' },
+      { id: 251, s: 'rus', t: 'РТ правописание приставок.pdf' },
+      { id: 252, s: 'rus', t: 'РТ к вебу реальный вариант ОГЭ.pdf' },
+      { id: 254, s: 'rus', t: 'Разбор демоверсии ОГЭ-2027.pdf' },
+      { id: 256, s: 'rus', t: 'ССП конспект.pdf' },
+      { id: 257, s: 'rus', t: 'Самые важные темы орфографии.pdf' },
+      { id: 258, s: 'rus', t: 'Спряжения глаголов.pdf' },
+      { id: 259, s: 'rus', t: 'Средства выразительности.pdf' },
+      { id: 260, s: 'rus', t: 'Тексты изложений часть 1.pdf' },
+      { id: 261, s: 'rus', t: 'Тексты изложений часть 2.pdf' },
+      { id: 262, s: 'rus', t: 'Тетрадь Изложение ОГЭ.pdf' },
+      { id: 263, s: 'rus', t: 'Типы предложений по составу.pdf' },
+      { id: 264, s: 'rus', t: 'Универсальная шпаргалка для ИС.pdf' },
+      { id: 265, s: 'rus', t: 'Частые грамматические ошибки.pdf' },
+      { id: 266, s: 'rus', t: 'Шпаргалка от Насти Гласной.pdf' },
+      { id: 267, s: 'rus', t: 'Проверка сочинения.pdf' },
+      { id: 268, s: 'rus', t: 'Шпаргалка к пробнику Настя Гласная.pdf' }
+    ];
+
+    const PDF_BY_ID = {};
+    LIBRARY_PDFS.forEach(p => { PDF_BY_ID[p.id] = p; });
+
+    // =========================================================================
+    // 3. ORDERED TOPIC QUEUES (84 WEEKDAY + 24 SATURDAY)
+    // =========================================================================
+    const WEEKDAY_TOPICS = [
+      // Round 1: Foundations
+      { id: 'w-m1', subj: 'math', title: '№6 Дроби и степени: база вычислений', plan: '10 мин теория из «Алгебра с нуля», 20 мин — 12 задач №6 ФИПИ.', pdfs: [36, 8] },
+      { id: 'w-r1', subj: 'rus',  title: '№2 Грамматическая основа предложения', plan: 'Разбери виды сказуемых и односоставные предложения + 8 заданий.', pdfs: [231, 219] },
+      { id: 'w-p1', subj: 'phys', title: 'Кинематика: равномерное и равноускоренное', plan: 'Повтори формулы скорости и пути по графикам + 10 задач.', pdfs: [132, 113] },
+      { id: 'w-c1', subj: 'chem', title: '№1–3 Строение атома и таблица Менделеева', plan: 'Электронные оболочки, валентность, радиус атома: 12 заданий.', pdfs: [85, 82] },
+
+      // Round 2
+      { id: 'w-m2', subj: 'math', title: '№7 Числовая прямая и неравенства', plan: 'Сравнение корней, дробей и чисел на прямой: 15 заданий ФИПИ.', pdfs: [37, 56] },
+      { id: 'w-r2', subj: 'rus',  title: '№3 Синтаксический анализ предложения', plan: 'Типы предложений по составу: реши 10 заданий из банка ФИПИ.', pdfs: [263, 220] },
+      { id: 'w-p2', subj: 'phys', title: 'Динамика: законы Ньютона и силы', plan: 'Сила тяжести, трения, упругости: алгоритм + 8 задач.', pdfs: [121, 96, 205] },
+      { id: 'w-c2', subj: 'chem', title: '№4–5 Степень окисления и химическая связь', plan: 'Ионная, ковалентная, металлическая связи: общая химия.', pdfs: [73, 66] },
+
+      // Round 3
+      { id: 'w-m3', subj: 'math', title: '№8 Алгебраические выражения и корни', plan: 'Формулы сокращённого умножения и свойства корней: 12 задач.', pdfs: [38, 8] },
+      { id: 'w-r3', subj: 'rus',  title: '№4 Пунктуационный анализ (правила)', plan: 'Соответствия правил и предложений: 10 заданий №4 ФИПИ.', pdfs: [221, 230] },
+      { id: 'w-p3', subj: 'phys', title: 'Законы сохранения импульса и энергии', plan: 'Кинетическая и потенциальная энергия, импульс: 10 задач.', pdfs: [126, 146] },
+      { id: 'w-c3', subj: 'chem', title: '№6–7 Классификация неорганических веществ', plan: 'Оксиды, основания, кислоты, соли: повтори определения.', pdfs: [68, 87] },
+
+      // Round 4
+      { id: 'w-m4', subj: 'math', title: '№9 Линейные и квадратные уравнения', plan: 'Дискриминант, теорема Виета, дробные уравнения: 15 задач.', pdfs: [39, 56] },
+      { id: 'w-r4', subj: 'rus',  title: '№5 Обособленные члены и вводные слова', plan: 'Причастные, деепричастные обороты и обращения: 10 заданий.', pdfs: [222, 230] },
+      { id: 'w-p4', subj: 'phys', title: 'Статика, давление и закон Архимеда', plan: 'Рычаги, блоки и плавание тел: реши 10 задач по статике.', pdfs: [190, 113] },
+      { id: 'w-c4', subj: 'chem', title: '№8 Свойства простых веществ и оксидов', plan: 'Изучи свойства простых веществ и реши 12 заданий №8 ФИПИ.', pdfs: [60, 64] },
+
+      // Round 5
+      { id: 'w-m5', subj: 'math', title: '№10 Теория вероятностей: классика', plan: 'Реши 15 типовых задач на вероятность из банка ФИПИ.', pdfs: [27] },
+      { id: 'w-r5', subj: 'rus',  title: '№5 Пунктуация в ССП и СПП', plan: 'Разбери конспекты по ССП и СПП + 10 заданий на сложные предложения.', pdfs: [256, 235, 250] },
+      { id: 'w-p5', subj: 'phys', title: 'Механические колебания и волны', plan: 'Период, частота, длина волны и звук: 10 задач 1-й части.', pdfs: [141, 107] },
+      { id: 'w-c5', subj: 'chem', title: '№9 Реакции кислот, оснований и солей', plan: 'Прорешай 12 заданий №9 из ФИПИ, проверь по ответам.', pdfs: [65, 68] },
+
+      // Round 6
+      { id: 'w-m6', subj: 'math', title: '№1–5 Практика: План квартиры', plan: 'Прочти шпору №1–5, разбери 1 полный блок на квартиры.', pdfs: [23, 55] },
+      { id: 'w-r6', subj: 'rus',  title: '№6 Орфография: приставки и корни', plan: 'Правописание пре-/при-, чередования и корни-омонимы.', pdfs: [251, 241, 223] },
+      { id: 'w-p6', subj: 'phys', title: 'Тепловые явления: нагревание и плавление', plan: 'Формулы Q=cmΔt, λm, Lm и графики фазовых переходов.', pdfs: [144, 174] },
+      { id: 'w-c6', subj: 'chem', title: '№10 Взаимосвязь классов веществ', plan: 'Сопоставление формул и реагентов: 10 заданий №10 ФИПИ.', pdfs: [61, 78] },
+
+      // Round 7
+      { id: 'w-m7', subj: 'math', title: '№1–5 Практика: План участка', plan: 'Отработай расчёт площадей и плитки по участкам.', pdfs: [26, 55] },
+      { id: 'w-r7', subj: 'rus',  title: '№6 Орфография: суффиксы, Н/НН, НЕ', plan: 'Повтори правила из полной орфографии и реши 10 заданий №6.', pdfs: [229, 223] },
+      { id: 'w-p7', subj: 'phys', title: 'Влажность и КПД тепловых двигателей', plan: 'Разбери 10 задач на КПД и уравнение теплового баланса.', pdfs: [196, 174] },
+      { id: 'w-c7', subj: 'chem', title: 'Кислые и средние соли', plan: 'Разбери образование и свойства кислых солей.', pdfs: [72, 68] },
+
+      // Round 8
+      { id: 'w-m8', subj: 'math', title: '№1–5 Практика: Печи для бани', plan: 'Выучи формулы объёма и скидки, реши 2 варианта печей.', pdfs: [25, 55] },
+      { id: 'w-r8', subj: 'rus',  title: '№7 Вставка пропущенных букв', plan: 'Отработай 12 заданий №7 ФИПИ, выпиши слова-исключения.', pdfs: [224, 257] },
+      { id: 'w-p8', subj: 'phys', title: 'Электричество: закон Ома и цепи', plan: 'Последовательное и параллельное соединение: конспект + 10 задач.', pdfs: [145, 139] },
+      { id: 'w-c8', subj: 'chem', title: '№11–12 Типы реакций и качественные признаки', plan: 'Цвета осадков и запахи газов: выучи таблицу качественных реакций.', pdfs: [71, 87] },
+
+      // Round 9
+      { id: 'w-m9', subj: 'math', title: '№1–5 Практика: Листы бумаги (A0–A6)', plan: 'Запомни отношения сторон и площадей, реши 10 задач.', pdfs: [24, 55] },
+      { id: 'w-r9', subj: 'rus',  title: '№8 Грамматические нормы', plan: 'Склонение числительных, формы множественного числа: 15 заданий.', pdfs: [216, 265] },
+      { id: 'w-p9', subj: 'phys', title: 'Работа и мощность электрического тока', plan: 'Закон Джоуля–Ленца, формулы мощности P=UI: 10 задач.', pdfs: [145, 138] },
+      { id: 'w-c9', subj: 'chem', title: '№13–14 Электролитическая диссоциация и РИО', plan: 'Полные и сокращённые ионные уравнения: 10 заданий.', pdfs: [81, 73] },
+
+      // Round 10
+      { id: 'w-m10', subj: 'math', title: '№1–5 Практика: Тарифы (минуты и ГБ)', plan: 'Разбери графики расхода минут и гигабайт, реши 1 блок.', pdfs: [42, 55] },
+      { id: 'w-r10', subj: 'rus',  title: '№9 Типы подчинительной связи', plan: 'Согласование, управление, примыкание: перестрой 15 словосочетаний.', pdfs: [225] },
+      { id: 'w-p10', subj: 'phys', title: 'Магнетизм и электромагнитная индукция', plan: 'Правило правой и левой руки: реши 10 задач на магнетизм.', pdfs: [125, 210] },
+      { id: 'w-c10', subj: 'chem', title: '№15 ОВР: окислитель и восстановитель', plan: 'Метод электронного баланса: реши 8 уравнений ОВР.', pdfs: [81, 88] },
+
+      // Round 11
+      { id: 'w-m11', subj: 'math', title: '№1–5 Практика: Автомобильные шины', plan: 'Потренируй маркировку и диаметр колеса (самый частый блок).', pdfs: [22, 55] },
+      { id: 'w-r11', subj: 'rus',  title: 'Итоговое собеседование: чтение и пересказ', plan: 'Прочитай шпору ИС и потренируй 1 вариант пересказа с цитатой.', pdfs: [264, 232, 213] },
+      { id: 'w-p11', subj: 'phys', title: 'Геометрическая оптика: отражение и линзы', plan: 'Построение изображений в собирающей и рассеивающей линзе.', pdfs: [195, 95] },
+      { id: 'w-c11', subj: 'chem', title: '№16 Правила работы в лаборатории и быт', plan: 'Техника безопасности и применение веществ: 15 заданий №16.', pdfs: [62] },
+
+      // Round 12
+      { id: 'w-m12', subj: 'math', title: '№1–5 Практика: Деревни и дороги', plan: 'Теорема Пифагора и время в пути: разбери 1 блок деревень.', pdfs: [12, 55] },
+      { id: 'w-r12', subj: 'rus',  title: 'Итоговое собеседование: монолог и диалог', plan: 'Разбери 2 темы монолога из сборника (10 фраз за 3 минуты).', pdfs: [214, 236] },
+      { id: 'w-p12', subj: 'phys', title: 'Ядерная физика и радиоактивный распад', plan: 'Альфа- и бета-распад, период полураспада: 12 быстрых задач.', pdfs: [211, 101, 142] },
+      { id: 'w-c12', subj: 'chem', title: '№17 Распознавание веществ (качественные)', plan: 'Подбор реактивов для различия пар веществ: 10 задач.', pdfs: [71, 78] },
+
+      // Round 13
+      { id: 'w-m13', subj: 'math', title: '№11 Графики функций (прямая, парабола)', plan: 'Коэффициенты k, b, a, c: реши 15 заданий на соответствие.', pdfs: [10, 56] },
+      { id: 'w-r13', subj: 'rus',  title: '№10–11 Анализ содержания и выразительность', plan: 'Эпитет, метафора, фразеологизм, сравнение: 12 заданий.', pdfs: [259, 239] },
+      { id: 'w-p13', subj: 'phys', title: 'Приборы и погрешность измерений (№15)', plan: 'Цена деления, абсолютная погрешность, приборы ОГЭ-2027.', pdfs: [102, 176] },
+      { id: 'w-c13', subj: 'chem', title: '№18–19 Расчёт массовой доли элемента', plan: 'Базовые расчётные задачи: реши 8 пар задач №18–19.', pdfs: [67, 87] },
+
+      // Round 14
+      { id: 'w-m14', subj: 'math', title: '№12 Расчёты по формулам', plan: 'Выражение неизвестной переменной: реши 12 задач ФИПИ.', pdfs: [28] },
+      { id: 'w-r14', subj: 'rus',  title: '№12 Лексический анализ текста', plan: 'Синонимы, антонимы, просторечия: реши 12 заданий из конспекта.', pdfs: [242] },
+      { id: 'w-p14', subj: 'phys', title: 'Методы научного познания (эксперимент)', plan: 'Выбор установки для проверки гипотезы: 12 заданий.', pdfs: [124, 209] },
+      { id: 'w-c14', subj: 'chem', title: 'Переход по уравнениям химических реакций', plan: 'Отработай расчёт количества вещества (моль) по УХР.', pdfs: [75, 67] },
+
+      // Round 15
+      { id: 'w-m15', subj: 'math', title: '№13 Неравенства и системы', plan: 'Метод интервалов и квадратные неравенства — 12 заданий.', pdfs: [19, 8] },
+      { id: 'w-r15', subj: 'rus',  title: '№1 Сжатое изложение: 3 приёма сжатия', plan: 'Изучи приёмы сжатия и выдели микротемы в 1 тексте.', pdfs: [262, 260] },
+      { id: 'w-p15', subj: 'phys', title: 'Квантовые явления: работа с текстом', plan: 'Разбери задания на понимание физического текста.', pdfs: [131, 204] },
+      { id: 'w-c15', subj: 'chem', title: 'Вся неорганика: закрепление (часть 1)', plan: 'Прорешай задания из рабочей тетради по неорганике.', pdfs: [83, 70] },
+
+      // Round 16
+      { id: 'w-m16', subj: 'math', title: '№14 Арифметическая и геом. прогрессии', plan: 'Реши 10 текстовых задач на прогрессии без ошибок.', pdfs: [29, 51] },
+      { id: 'w-r16', subj: 'rus',  title: '№13.3 Сочинение: структура и тезис', plan: 'Разбери клише из конструктора и напиши вступление + тезис.', pdfs: [240, 247] },
+      { id: 'w-p16', subj: 'phys', title: 'Математика в физике: векторы и графики', plan: 'Проекции, чтение графиков, перевод единиц в СИ.', pdfs: [140, 114] },
+      { id: 'w-c16', subj: 'chem', title: 'Вся неорганика: закрепление (часть 2)', plan: 'Сложные реакции амфотерных оксидов и гидроксидов.', pdfs: [68, 78] },
+
+      // Round 17
+      { id: 'w-m17', subj: 'math', title: '№15 Треугольники и тригонометрия', plan: 'Синус, косинус, теорема синусов: 12 задач №15.', pdfs: [11, 50] },
+      { id: 'w-r17', subj: 'rus',  title: 'Спряжения глаголов и ударения', plan: 'Быстрое повторение трудных глаголов и ударений.', pdfs: [258, 234] },
+      { id: 'w-p17', subj: 'phys', title: 'Вспомнить всё: 7 и 8 классы', plan: 'Экспресс-повторение ключевых законов 7–8 класса.', pdfs: [114, 115, 117] },
+      { id: 'w-c17', subj: 'chem', title: 'Повторение: №8–10 ФИПИ на скорость', plan: 'Реши по 4 задачи каждого номера за 30 минут.', pdfs: [64, 65, 61] },
+
+      // Round 18
+      { id: 'w-m18', subj: 'math', title: '№16 Окружность, касательные и углы', plan: 'Вписанные и центральные углы: реши 12 задач из ФИПИ.', pdfs: [40, 56] },
+      { id: 'w-r18', subj: 'rus',  title: 'Повторение: Пунктуация (№4–5)', plan: 'Прогон сложных случаев запятых, двоеточий и тире.', pdfs: [228, 222] },
+      { id: 'w-p18', subj: 'phys', title: 'Вспомнить всё: 9 класс', plan: 'Кинематика, законы Ньютона, волны, ядерная физика.', pdfs: [116, 208] },
+      { id: 'w-c18', subj: 'chem', title: 'Повторение: ОВР и РИО без ошибок', plan: 'Составь 5 ионных уравнений и 3 баланса ОВР.', pdfs: [81, 88] },
+
+      // Round 19
+      { id: 'w-m19', subj: 'math', title: '№17 Четырёхугольники и площади', plan: 'Трапеция, ромб, параллелограмм: 12 задач + шпора площадей.', pdfs: [30, 59, 52] },
+      { id: 'w-r19', subj: 'rus',  title: 'Повторение: Орфография (№6–7)', plan: 'Быстрый тест по 10 заданиям на орфографию.', pdfs: [227, 224] },
+      { id: 'w-p19', subj: 'phys', title: 'Новые задания ОГЭ по физике', plan: 'Разбери свежие прототипы и ловушки из банка ФИПИ.', pdfs: [97, 162] },
+      { id: 'w-c19', subj: 'chem', title: 'Повторение: Качественные реакции + №16', plan: 'Проверь себя по таблице осадков и газам.', pdfs: [71, 62] },
+
+      // Round 20
+      { id: 'w-m20', subj: 'math', title: '№18 Фигуры на клетчатой решётке', plan: 'Быстрый счёт площадей, тангенсов и расстояний: 15 задач.', pdfs: [9, 58] },
+      { id: 'w-r20', subj: 'rus',  title: 'Новые задания банка ФИПИ (Русский)', plan: 'Прорешай свежие задания №2–9 из обновлённого банка.', pdfs: [217, 266] },
+      { id: 'w-p20', subj: 'phys', title: 'Повторение всех формул ОГЭ-2027', plan: 'Выпиши по памяти 25 ключевых формул и сверь со шпорой.', pdfs: [107, 113] },
+      { id: 'w-c20', subj: 'chem', title: 'Разбор демоверсии ОГЭ-2027 (Химия)', plan: 'Пройди полный разбор демоверсии и проверь слабые места.', pdfs: [74, 69] },
+
+      // Round 21
+      { id: 'w-m21', subj: 'math', title: '№19 Верные геометрические утверждения', plan: 'Разбери 20 утверждений из ФИПИ, выпиши частые ловушки.', pdfs: [31, 56] },
+      { id: 'w-r21', subj: 'rus',  title: 'Финальный спринт: Тест №2–12', plan: 'Реши тестовую часть за 25 минут, проверь по шпаргалке.', pdfs: [252, 268] },
+      { id: 'w-p21', subj: 'phys', title: 'Финальный спринт: 1-я часть Физики', plan: 'Прогон всех формул, приборов и шпаргалки 1-й части.', pdfs: [204, 176] },
+      { id: 'w-c21', subj: 'chem', title: 'Финальный спринт: Вся химия ОГЭ', plan: 'Повтори шпаргалки и ключевые исключения перед экзаменом.', pdfs: [87, 88] }
+    ];
+
+    const SATURDAY_TOPICS = [
+      { id: 's-m1', subj: 'math', title: '2 часть: №20 Уравнения и неравенства', plan: 'Разбери ОДЗ, замену переменной и системы. Реши 8–10 задач №20 с полным оформлением.', pdfs: [32, 56] },
+      { id: 's-r1', subj: 'rus',  title: 'Практикум: Сжатое изложение №1', plan: 'Напиши 2 полных изложения из банка, проверь микротемы и объём (70+ слов).', pdfs: [262, 243, 260] },
+      { id: 's-p1', subj: 'phys', title: 'Лабораторные работы ОГЭ-2027 (№17)', plan: 'Разбери схемы, формулы, погрешности и оформление 5 главных лабораторных работ.', pdfs: [135, 100, 176] },
+      { id: 's-c1', subj: 'chem', title: '2 часть: №20 ОВР + №21 Цепочки превращений', plan: 'Реши 6 заданий №20 (электронный баланс) и 6 цепочек №21 с полным оформлением.', pdfs: [81, 63] },
+
+      { id: 's-m2', subj: 'math', title: '2 часть: №21 Текстовые задачи', plan: 'Движение по воде, сплавы и работа: реши 6 задач с таблицей и оформлением.', pdfs: [33, 8] },
+      { id: 's-r2', subj: 'rus',  title: 'Практикум: Сочинение 13.3 на максимум', plan: 'Изучи критерии проверки и напиши 1 полное сочинение по конструктору.', pdfs: [240, 247, 267] },
+      { id: 's-p2', subj: 'phys', title: '2 часть: Качественные задачи №19–20', plan: 'Разбери 10 задач линии 19 с подробным объяснением физических законов.', pdfs: [110, 204] },
+      { id: 's-c2', subj: 'chem', title: '2 часть: №22 Задачи по уравнениям реакций', plan: 'Переход по УХР, массовая доля раствора: реши 8 расчётных задач №22.', pdfs: [67, 75] },
+
+      { id: 's-m3', subj: 'math', title: '2 часть: №22 Графики с параметром', plan: 'Модули, кусочные функции и выколотые точки: реши 5 задач по памятке.', pdfs: [34, 49] },
+      { id: 's-r3', subj: 'rus',  title: 'Итоговое собеседование: полный прогон', plan: 'Пройди 2 полных варианта ИС с секундомером (чтение, пересказ, монолог, диалог).', pdfs: [212, 248, 264] },
+      { id: 's-p3', subj: 'phys', title: '2 часть: Расчётные задачи линии 21', plan: 'Механика и теплота повышенной сложности: реши 6 задач с полным «Дано» и СИ.', pdfs: [111, 146] },
+      { id: 's-c3', subj: 'chem', title: '2 часть: №23–24 Эксперимент и реакции', plan: 'Отработай запись 2 уравнений реакций, признаки и правила эксперимента.', pdfs: [71, 74] },
+
+      { id: 's-m4', subj: 'math', title: '2 часть: №23 Геометрия (вычисления)', plan: 'Подобие треугольников и окружности: разбери 6 задач №23 с оформлением.', pdfs: [35, 58] },
+      { id: 's-r4', subj: 'rus',  title: 'Большой практикум: Изложения (часть 2)', plan: 'Напиши 2 изложения из 2-й части сборника и проверь грамотность.', pdfs: [261, 265] },
+      { id: 's-p4', subj: 'phys', title: '2 часть: Расчётные задачи линии 22', plan: 'Электричество и комбинированные задачи: реши 6 задач из прототипов 22 линии.', pdfs: [112, 184] },
+      { id: 's-c4', subj: 'chem', title: 'Большой практикум: Вся неорганика (КЗ)', plan: 'Прорешай комплексные задания по неорганике из сборника КЗ.', pdfs: [70, 68] },
+
+      { id: 's-m5', subj: 'math', title: '2 часть: №24 Геометрия (доказательства)', plan: 'Разбери 5 ключевых доказательств из банка ФИПИ.', pdfs: [20, 56] },
+      { id: 's-r5', subj: 'rus',  title: 'Разбор демоверсии ОГЭ-2027 (Русский)', plan: 'Пройди полный разбор демоверсии и критериев оценивания.', pdfs: [254, 233, 238] },
+      { id: 's-p5', subj: 'phys', title: 'Сложные задачи: Оптика и Камезеева', plan: 'Реши подборку сложных задач на линзы и задачи из Камезеевой.', pdfs: [143, 183, 136] },
+      { id: 's-c5', subj: 'chem', title: 'Большой практикум: Цепочки №21 (профи)', plan: 'Реши 10 сложных цепочек превращений и сверь с ответами.', pdfs: [63, 78] },
+
+      { id: 's-m6', subj: 'math', title: 'Новые задания ФИПИ + Сборник Купера', plan: 'Прорешай все новые прототипы и сложные номера из сборника.', pdfs: [41, 18, 53] },
+      { id: 's-r6', subj: 'rus',  title: 'Финальный марафон: Сочинение + Тест', plan: 'Напиши полноценное сочинение 13.3 и проверь по чек-листу.', pdfs: [267, 240, 266] },
+      { id: 's-p6', subj: 'phys', title: 'Сложный вариант Физики ОГЭ', plan: 'Реши вариант из сложных задач с полным разбором ошибок.', pdfs: [98, 182, 166] },
+      { id: 's-c6', subj: 'chem', title: 'Финальный прогон 2-й части Химии', plan: 'Повтори алгоритмы №20, №21, №22 и качественные реакции.', pdfs: [63, 67, 71] }
+    ];
+
+    const MOCK_CONFIG = {
+      math: { title: 'Пробник ОГЭ: Математика (2 ч)', plan: 'Реши полный вариант без подсказок (1 и 2 часть), проверь ответы и занеси балл во вкладку «Пробники».', pdfs: [53, 43, 13, 14] },
+      rus:  { title: 'Пробник ОГЭ: Русский язык (2 ч)', plan: 'Тестовая часть №2–12 + план изложения и сочинения. Запиши итоговый балл в трекер.', pdfs: [249, 233, 268] },
+      phys: { title: 'Пробник ОГЭ: Физика (2 ч)', plan: 'Реши полный вариант со справочными данными, проверь себя и запиши первичный балл.', pdfs: [178, 185, 199] },
+      chem: { title: 'Пробник ОГЭ: Химия (2 ч)', plan: 'Реши вариант с таблицей Менделеева и растворимости, сверь ответы и занеси балл.', pdfs: [80, 79, 69] }
+    };
+
+    const ALL_TOPICS_BY_ID = {};
+    WEEKDAY_TOPICS.forEach(t => { ALL_TOPICS_BY_ID[t.id] = { ...t, type: 'weekday' }; });
+    SATURDAY_TOPICS.forEach(t => { ALL_TOPICS_BY_ID[t.id] = { ...t, type: 'saturday' }; });
+
+    // =========================================================================
+    // 4. STATE & LOCALSTORAGE (PER DEVICE, ZERO BACKUP/SETTINGS UI)
+    // =========================================================================
+    const DEFAULT_STATE = {
+      shiftDays: 0,
+      doneIds: [],
+      skippedIds: [],
+      activeSubjects: ['math', 'rus', 'phys', 'chem'],
+      mocks: []
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        const p = JSON.parse(raw);
+        return {
+          shiftDays: Number.isInteger(p.shiftDays) ? p.shiftDays : 0,
+          doneIds: Array.isArray(p.doneIds) ? p.doneIds : [],
+          skippedIds: Array.isArray(p.skippedIds) ? p.skippedIds : [],
+          activeSubjects: Array.isArray(p.activeSubjects) && p.activeSubjects.length > 0 ? p.activeSubjects : ['math', 'rus', 'phys', 'chem'],
+          mocks: Array.isArray(p.mocks) ? p.mocks : []
+        };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+    }
+
+    let state = loadState();
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    // =========================================================================
+    // 5. DATE HELPERS & DYNAMIC SCHEDULE ENGINE
+    // =========================================================================
+    function pad2(n) { return String(n).padStart(2, '0'); }
+    function toISO(d) { return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`; }
+    function parseISO(str) {
+      const [y, m, d] = str.split('-').map(Number);
+      return new Date(y, m - 1, d);
+    }
+    function addDays(iso, days) {
+      const d = parseISO(iso);
+      d.setDate(d.getDate() + days);
+      return toISO(d);
+    }
+    function formatHumanDate(iso) {
+      const d = parseISO(iso);
+      return `${DAYS_RU[d.getDay()]}, ${d.getDate()} ${MONTHS_GEN[d.getMonth()]}`;
+    }
+
+    function getEffectiveStartDate() {
+      return addDays(BASE_START_DATE, state.shiftDays);
+    }
+
+    function computeSchedule() {
+      const map = {};
+      const effStart = getEffectiveStartDate();
+      const active = state.activeSubjects;
+      if (active.length === 0) return map;
+
+      const weekdayQueue = WEEKDAY_TOPICS.filter(t => active.includes(t.subj) && !state.skippedIds.includes(t.id));
+      const satQueue     = SATURDAY_TOPICS.filter(t => active.includes(t.subj) && !state.skippedIds.includes(t.id));
+
+      let cur = parseISO(effStart);
+      const end = parseISO(END_DATE);
+      let wIdx = 0;
+      let sIdx = 0;
+      let sunIdx = 0;
+
+      while (cur <= end) {
+        const iso = toISO(cur);
+        const dow = cur.getDay(); // 0=Sun, 6=Sat
+
+        if (dow === 0) {
+          // Sunday Mock Exam
+          const subj = active[sunIdx % active.length];
+          const cfg = MOCK_CONFIG[subj];
+          sunIdx++;
+          map[iso] = {
+            id: `mock-${iso}`,
+            date: iso,
+            subj: subj,
+            isWeekend: true,
+            isMock: true,
+            duration: 120,
+            timeLabel: '2 часа · Пробник',
+            title: cfg.title,
+            plan: cfg.plan,
+            pdfs: cfg.pdfs
+          };
+        } else if (dow === 6) {
+          // Saturday Deep Dive
+          if (satQueue.length > 0) {
+            const raw = satQueue[sIdx % satQueue.length];
+            const isRepeat = sIdx >= satQueue.length;
+            sIdx++;
+            map[iso] = {
+              id: isRepeat ? `${raw.id}-rep-${sIdx}` : raw.id,
+              baseId: raw.id,
+              date: iso,
+              subj: raw.subj,
+              isWeekend: true,
+              isMock: false,
+              duration: 120,
+              timeLabel: isRepeat ? '2 часа · Повторение' : '2 часа · Выходной',
+              title: isRepeat ? `Повторение: ${raw.title}` : raw.title,
+              plan: raw.plan,
+              pdfs: raw.pdfs
+            };
+          }
+        } else {
+          // Mon–Fri 30 min
+          if (weekdayQueue.length > 0) {
+            const raw = weekdayQueue[wIdx % weekdayQueue.length];
+            const isRepeat = wIdx >= weekdayQueue.length;
+            wIdx++;
+            map[iso] = {
+              id: isRepeat ? `${raw.id}-rep-${wIdx}` : raw.id,
+              baseId: raw.id,
+              date: iso,
+              subj: raw.subj,
+              isWeekend: false,
+              isMock: false,
+              duration: 30,
+              timeLabel: isRepeat ? '30 мин · Повторение' : '30 мин · Будни',
+              title: isRepeat ? `Повторение: ${raw.title}` : raw.title,
+              plan: raw.plan,
+              pdfs: raw.pdfs
+            };
+          }
+        }
+
+        cur.setDate(cur.getDate() + 1);
+      }
+
+      return map;
+    }
+
+    let scheduleMap = computeSchedule();
+
+    function getDefaultViewDate() {
+      const realToday = toISO(new Date());
+      const effStart = getEffectiveStartDate();
+      if (realToday < effStart) return effStart;
+      if (realToday > END_DATE) return END_DATE;
+      return realToday;
+    }
+
+    let currentTab = 'today';
+    let viewDate = getDefaultViewDate();
+    let calSelectedDate = viewDate;
+    let calYear = parseISO(viewDate).getFullYear();
+    let calMonth = parseISO(viewDate).getMonth();
+    let chartSubj = 'math';
+    let libFilter = 'all';
+
+    // =========================================================================
+    // 6. TOAST WITH UNDO
+    // =========================================================================
+    let toastTimeout = null;
+    let toastUndoFn = null;
+
+    function showToast(msg, undoCallback = null) {
+      const bar = document.getElementById('toastBar');
+      const txt = document.getElementById('toastText');
+      const btn = document.getElementById('toastUndoBtn');
+
+      txt.textContent = msg;
+      toastUndoFn = undoCallback;
+      if (undoCallback) {
+        btn.classList.remove('hidden');
+      } else {
+        btn.classList.add('hidden');
+      }
+
+      bar.classList.add('show');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        bar.classList.remove('show');
+        toastUndoFn = null;
+      }, 4200);
+    }
+
+    document.getElementById('toastUndoBtn').addEventListener('click', () => {
+      if (typeof toastUndoFn === 'function') {
+        const fn = toastUndoFn;
+        toastUndoFn = null;
+        document.getElementById('toastBar').classList.remove('show');
+        fn();
+      }
+    });
+
+    // =========================================================================
+    // 7. FOCUS TIMER
+    // =========================================================================
+    let timerSeconds = 30 * 60;
+    let timerDefault = 30 * 60;
+    let timerInterval = null;
+    let timerRunning = false;
+
+    function syncTimerForItem(item) {
+      if (timerRunning) return;
+      const mins = item ? item.duration : 30;
+      timerDefault = mins * 60;
+      timerSeconds = timerDefault;
+      document.getElementById('timerModeLabel').textContent =
+        mins === 120 ? 'Фокус · Выходной (2 часа)' : 'Фокус · Будни (30 мин)';
+      renderTimer();
+    }
+
+    function renderTimer() {
+      const m = Math.floor(timerSeconds / 60);
+      const s = timerSeconds % 60;
+      document.getElementById('timerDisplay').textContent = `${pad2(m)}:${pad2(s)}`;
+    }
+
+    function toggleTimer() {
+      const icon = document.getElementById('timerBtnIcon');
+      const txt = document.getElementById('timerBtnText');
+      if (timerRunning) {
+        clearInterval(timerInterval);
+        timerRunning = false;
+        icon.textContent = '▶';
+        txt.textContent = 'Старт';
+      } else {
+        if (timerSeconds <= 0) timerSeconds = timerDefault;
+        timerRunning = true;
+        icon.textContent = '⏸';
+        txt.textContent = 'Пауза';
+        timerInterval = setInterval(() => {
+          if (timerSeconds > 0) {
+            timerSeconds--;
+            renderTimer();
+          } else {
+            clearInterval(timerInterval);
+            timerRunning = false;
+            icon.textContent = '▶';
+            txt.textContent = 'Старт';
+            showToast('Время вышло! Отличная работа 🔥');
+          }
+        }, 1000);
+      }
+    }
+
+    function resetTimer() {
+      clearInterval(timerInterval);
+      timerRunning = false;
+      timerSeconds = timerDefault;
+      renderTimer();
+      document.getElementById('timerBtnIcon').textContent = '▶';
+      document.getElementById('timerBtnText').textContent = 'Старт';
+    }
+
+    // =========================================================================
+    // 8. SHARED TOPIC CARD BUILDER
+    // =========================================================================
+    function getYoutubeUrl(item) {
+      const q = encodeURIComponent(`ОГЭ 2027 ${SUBJECTS[item.subj].name} ${item.title}`);
+      return `https://www.youtube.com/results?search_query=${q}`;
+    }
+
+    function buildTopicCardHTML(item) {
+      if (!item) {
+        return `
+          <div class="bento-card p-6 text-center space-y-2">
+            <p class="font-display font-bold text-base text-white">На эту дату заданий нет</p>
+            <p class="text-xs text-slate-400">Проверь активные предметы сверху или перейди к дате старта графика.</p>
+          </div>
+        `;
+      }
+
+      const s = SUBJECTS[item.subj];
+      const isDone = state.doneIds.includes(item.id);
+      const pdfLinks = (item.pdfs || []).map(pid => {
+        const f = PDF_BY_ID[pid];
+        if (!f) return '';
+        return `
+          <a href="${TG_BASE}${f.id}" target="_blank" rel="noopener noreferrer"
+             class="min-h-[44px] flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/[0.08] active:scale-[0.98] transition text-xs font-medium text-slate-100">
+            <span class="truncate">📄 ${f.t}</span>
+            <span class="font-bold shrink-0" style="color:${s.color}">TG ↗</span>
+          </a>
+        `;
+      }).join('');
+
+      const actionButtons = item.isMock
+        ? `
+          <div class="grid grid-cols-5 gap-2">
+            <button onclick="toggleDone('${item.id}')"
+              class="col-span-3 min-h-[48px] rounded-xl font-bold text-sm active:scale-95 transition flex items-center justify-center gap-1.5 ${
+                isDone ? 'bg-[#00f59b] text-[#07090f]' : 'bg-[#00e5ff] text-[#07090f]'
+              }">
+              ${isDone ? '✓ Пробник написан' : 'Выполнено ✓'}
+            </button>
+            <button onclick="openMocksForSubj('${item.subj}')"
+              class="col-span-2 min-h-[48px] rounded-xl font-bold text-xs bg-purple-500/20 border border-purple-500/45 text-purple-200 active:scale-95 transition">
+              Записать балл →
+            </button>
+          </div>
+        `
+        : `
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="toggleDone('${item.id}')"
+              class="min-h-[48px] rounded-xl font-bold text-sm active:scale-95 transition flex items-center justify-center gap-1.5 ${
+                isDone ? 'bg-[#00f59b] text-[#07090f] shadow-lg shadow-emerald-500/20' : 'bg-[#00e5ff] text-[#07090f] shadow-lg shadow-cyan-500/20'
+              }">
+              ${isDone ? '✓ Выполнено' : 'Выполнено ✓'}
+            </button>
+            <button onclick="smartSkip('${item.baseId || item.id}')"
+              class="min-h-[48px] rounded-xl font-bold text-xs bg-white/[0.05] border border-white/12 text-slate-200 active:scale-95 transition flex items-center justify-center gap-1">
+              <span>Знаю · Скипнуть ⏭</span>
+            </button>
+          </div>
+        `;
+
+      return `
+        <div class="bento-card p-4 ${s.glowClass} space-y-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full border" style="${s.badgeStyle}">
+              ${s.name}
+            </span>
+            <span class="text-[11px] font-mono-num font-semibold text-slate-400">
+              ${item.timeLabel}
+            </span>
+          </div>
+
+          <h2 class="font-display font-bold text-lg text-white leading-snug">
+            ${item.title}
+          </h2>
+
+          <div class="bento-surface p-3">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">План занятия</p>
+            <p class="text-xs text-slate-200 leading-relaxed">${item.plan}</p>
+          </div>
+
+          <div class="space-y-2">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Материалы</p>
+            ${pdfLinks}
+            <a href="${getYoutubeUrl(item)}" target="_blank" rel="noopener noreferrer"
+               class="min-h-[44px] flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-red-500/10 border border-red-500/25 active:scale-[0.98] transition text-xs font-semibold text-red-200">
+              <span>▶️ Видеоурок на YouTube</span>
+              <span class="text-red-300 font-bold">↗</span>
+            </a>
+          </div>
+
+          ${actionButtons}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 9. CORE ACTIONS: DONE, SMART SKIP, SHIFT SCHEDULE
+    // =========================================================================
+    window.toggleDone = function(topicId) {
+      const idx = state.doneIds.indexOf(topicId);
+      if (idx >= 0) {
+        state.doneIds.splice(idx, 1);
+        showToast('Отметка снята');
+      } else {
+        state.doneIds.push(topicId);
+        showToast('Отлично! Тема выполнена 🔥');
+      }
+      saveState();
+      renderAll();
+    };
+
+    window.smartSkip = function(baseTopicId) {
+      if (!state.skippedIds.includes(baseTopicId)) {
+        state.skippedIds.push(baseTopicId);
+        saveState();
+        scheduleMap = computeSchedule();
+        renderAll();
+        showToast('Тема пропущена — на сегодня подставлена следующая', () => {
+          state.skippedIds = state.skippedIds.filter(id => id !== baseTopicId);
+          saveState();
+          scheduleMap = computeSchedule();
+          renderAll();
+          showToast('Тема возвращена в план');
+        });
+      }
+    };
+
+    window.restoreSkipped = function(baseTopicId) {
+      state.skippedIds = state.skippedIds.filter(id => id !== baseTopicId);
+      saveState();
+      scheduleMap = computeSchedule();
+      renderAll();
+      renderSkippedDrawer();
+      showToast('Тема возвращена в график');
+    };
+
+    window.openMocksForSubj = function(subjId) {
+      document.getElementById('mockSubject').value = subjId;
+      switchTab('mocks');
+      document.getElementById('mockScore').focus();
+    };
+
+    function shiftSchedule(delta) {
+      const prevShift = state.shiftDays;
+      const nextShift = Math.max(0, state.shiftDays + delta);
+      if (nextShift === prevShift) return;
+
+      state.shiftDays = nextShift;
+      saveState();
+      scheduleMap = computeSchedule();
+
+      // Keep viewDate valid if before new effective start
+      const effStart = getEffectiveStartDate();
+      if (viewDate < effStart) viewDate = effStart;
+
+      renderAll();
+
+      if (delta > 0) {
+        showToast('График сдвинут на +1 день', () => {
+          state.shiftDays = prevShift;
+          saveState();
+          scheduleMap = computeSchedule();
+          renderAll();
+        });
+      } else {
+        showToast('Сдвиг уменьшен на 1 день');
+      }
+    }
+
+    // =========================================================================
+    // 10. RENDER FUNCTIONS
+    // =========================================================================
+    function renderHeader() {
+      // Countdown to May 25, 2027
+      const now = new Date();
+      now.setHours(0, 0, 0, 0);
+      const exam = parseISO(EXAM_DATE);
+      const days = Math.max(0, Math.ceil((exam - now) / (1000 * 60 * 60 * 24)));
+      document.getElementById('daysToExam').textContent = days;
+
+      // Subject filter chips
+      document.querySelectorAll('#topSubjectFilters .subj-chip').forEach(btn => {
+        const s = btn.dataset.subj;
+        btn.className = 'subj-chip';
+        if (state.activeSubjects.includes(s)) {
+          btn.classList.add(`active-${s}`);
+        }
+      });
+    }
+
+    function renderTodayTab() {
+      const realToday = toISO(new Date());
+      const effStart = getEffectiveStartDate();
+      const preBadge = document.getElementById('todayPreStartBadge');
+
+      if (realToday < effStart && viewDate === effStart) {
+        preBadge.classList.remove('hidden');
+      } else {
+        preBadge.classList.add('hidden');
+      }
+
+      document.getElementById('todayDateTitle').textContent = formatHumanDate(viewDate);
+      const item = scheduleMap[viewDate];
+      syncTimerForItem(item);
+      document.getElementById('todayCardContainer').innerHTML = buildTopicCardHTML(item);
+
+      // Shift pill
+      const pillWrap = document.getElementById('shiftPillWrap');
+      if (state.shiftDays > 0) {
+        pillWrap.classList.remove('hidden');
+        document.getElementById('shiftPillText').textContent = `Сдвиг: +${state.shiftDays} дн.`;
+      } else {
+        pillWrap.classList.add('hidden');
+      }
+    }
+
+    function renderCalendarTab() {
+      document.getElementById('calMonthTitle').textContent = `${MONTHS_RU[calMonth]} ${calYear}`;
+      document.getElementById('openSkippedBtn').textContent = `Пропущенные (${state.skippedIds.length})`;
+
+      const grid = document.getElementById('calendarGrid');
+      const firstDay = new Date(calYear, calMonth, 1);
+      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+      const startOffset = (firstDay.getDay() + 6) % 7;
+      const realToday = toISO(new Date());
+
+      let html = '';
+      for (let i = 0; i < startOffset; i++) html += `<div></div>`;
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const iso = `${calYear}-${pad2(calMonth + 1)}-${pad2(day)}`;
+        const item = scheduleMap[iso];
+        const isToday = iso === realToday;
+        const isSelected = iso === calSelectedDate;
+
+        if (!item) {
+          html += `
+            <div class="cal-cell opacity-20 pointer-events-none">
+              <span class="text-xs font-mono-num text-slate-500">${day}</span>
+            </div>
+          `;
+          continue;
+        }
+
+        const isDone = state.doneIds.includes(item.id);
+        const s = SUBJECTS[item.subj];
+        let cls = 'cal-cell';
+        if (isDone) cls += ' is-done';
+        if (isToday) cls += ' is-today';
+        if (isSelected) cls += ' is-selected';
+
+        const marker = item.isMock
+          ? `<span class="text-[10px] text-amber-400 leading-none">★</span>`
+          : `<span class="w-1.5 h-1.5 rounded-full" style="background:${s.color}"></span>`;
+
+        html += `
+          <button onclick="selectCalDay('${iso}')" class="${cls}">
+            <span class="text-xs font-mono-num font-bold ${isSelected ? 'text-[#00e5ff]' : 'text-slate-200'}">${day}</span>
+            <div class="flex items-center gap-0.5">
+              ${marker}
+              ${isDone ? '<span class="text-[9px] font-bold text-[#00f59b]">✓</span>' : ''}
+            </div>
+          </button>
+        `;
+      }
+
+      grid.innerHTML = html;
+      document.getElementById('calendarSelectedCard').innerHTML = buildTopicCardHTML(scheduleMap[calSelectedDate]);
+    }
+
+    window.selectCalDay = function(iso) {
+      calSelectedDate = iso;
+      renderCalendarTab();
+    };
+
+    function renderSkippedDrawer() {
+      const list = document.getElementById('skippedList');
+      if (state.skippedIds.length === 0) {
+        list.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">Нет пропущенных тем.</p>`;
+        return;
+      }
+
+      list.innerHTML = state.skippedIds.map(id => {
+        const t = ALL_TOPICS_BY_ID[id];
+        if (!t) return '';
+        const s = SUBJECTS[t.subj];
+        return `
+          <div class="bento-surface p-3 flex items-center justify-between gap-2.5">
+            <div class="min-w-0">
+              <span class="text-[10px] font-bold uppercase" style="color:${s.color}">${s.name}</span>
+              <p class="text-xs font-semibold text-white truncate mt-0.5">${t.title}</p>
+            </div>
+            <button onclick="restoreSkipped('${id}')" class="shrink-0 px-3 py-2 rounded-xl bg-[#00e5ff]/15 border border-[#00e5ff]/35 text-[#00e5ff] text-xs font-bold active:scale-95">
+              Вернуть в план
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 11. MOCKS & PROGRESS TAB (WITH SVG LINE CHART)
+    // =========================================================================
+    function calcGrade(subjId, score) {
+      const sc = SUBJECTS[subjId].scale;
+      if (score >= sc[5]) return 5;
+      if (score >= sc[4]) return 4;
+      if (score >= sc[3]) return 3;
+      return 2;
+    }
+
+    function updateMockPreview() {
+      const subj = document.getElementById('mockSubject').value;
+      const val = parseInt(document.getElementById('mockScore').value, 10);
+      const el = document.getElementById('mockGradePreview');
+      if (isNaN(val)) { el.textContent = ''; return; }
+      const max = SUBJECTS[subj].maxScore;
+      const clamped = Math.max(0, Math.min(max, val));
+      const grade = calcGrade(subj, clamped);
+      el.innerHTML = `Оценка ОГЭ-2027: <strong class="font-mono-num text-[#00e5ff]">«${grade}»</strong> (${clamped} из ${max})`;
+    }
+
+    function renderMocksTab() {
+      // Progress bars per active subject
+      const allCurTopics = [...WEEKDAY_TOPICS, ...SATURDAY_TOPICS];
+      let totalAll = 0;
+      let closedAll = 0;
+
+      const barsHTML = state.activeSubjects.map(subjId => {
+        const s = SUBJECTS[subjId];
+        const subjTopics = allCurTopics.filter(t => t.subj === subjId);
+        const closed = subjTopics.filter(t => state.doneIds.includes(t.id) || state.skippedIds.includes(t.id)).length;
+        totalAll += subjTopics.length;
+        closedAll += closed;
+        const pct = subjTopics.length ? Math.round((closed / subjTopics.length) * 100) : 0;
+
+        return `
+          <div>
+            <div class="flex items-center justify-between text-xs mb-1">
+              <span class="font-semibold text-slate-200">${s.name}</span>
+              <span class="font-mono-num text-slate-400">${closed}/${subjTopics.length} (${pct}%)</span>
+            </div>
+            <div class="w-full h-2 bg-slate-800/90 rounded-full overflow-hidden">
+              <div class="h-full rounded-full transition-all duration-300" style="width:${pct}%; background:${s.color};"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('subjectProgressBars').innerHTML = barsHTML || `<p class="text-xs text-slate-500">Включи хотя бы один предмет сверху</p>`;
+      const overallPct = totalAll ? Math.round((closedAll / totalAll) * 100) : 0;
+      document.getElementById('overallProgressBadge').textContent = `${overallPct}%`;
+
+      // SVG Line Chart
+      renderMockChart();
+
+      // History list
+      const listEl = document.getElementById('mockHistoryList');
+      if (state.mocks.length === 0) {
+        listEl.innerHTML = `<div class="bento-card p-5 text-center text-xs text-slate-500">Пока нет записанных пробников. Добавь первый результат выше!</div>`;
+        return;
+      }
+
+      listEl.innerHTML = state.mocks.slice().reverse().map(m => {
+        const s = SUBJECTS[m.subj];
+        const gCls = m.grade === 5 ? 'text-[#00f59b] bg-[#00f59b]/15 border-[#00f59b]/40' :
+                     m.grade === 4 ? 'text-[#00e5ff] bg-[#00e5ff]/15 border-[#00e5ff]/40' :
+                     m.grade === 3 ? 'text-amber-400 bg-amber-500/15 border-amber-500/40' :
+                                     'text-red-400 bg-red-500/15 border-red-500/40';
+        return `
+          <div class="bento-card p-3.5 flex items-center justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full" style="background:${s.color}"></span>
+                <span class="text-sm font-bold text-white">${s.name}</span>
+                <span class="text-[11px] font-mono-num text-slate-500">${m.date}</span>
+              </div>
+              <p class="text-xs font-mono-num text-slate-300 mt-1">Баллы: <strong>${m.score}</strong> / ${s.maxScore}</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-10 h-10 rounded-xl border font-mono-num font-bold text-base flex items-center justify-center ${gCls}">${m.grade}</span>
+              <button onclick="deleteMock('${m.id}')" class="w-9 h-9 rounded-xl bg-white/[0.04] text-slate-400 hover:text-red-400 flex items-center justify-center">✕</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderMockChart() {
+      const container = document.getElementById('mockChartContainer');
+      const s = SUBJECTS[chartSubj];
+      const data = state.mocks
+        .filter(m => m.subj === chartSubj)
+        .sort((a, b) => a.date.localeCompare(b.date));
+
+      if (data.length === 0) {
+        container.innerHTML = `<p class="text-xs text-slate-500 text-center">Нет пробников по предмету «${s.name}»</p>`;
+        return;
+      }
+
+      const W = 320, H = 130, padX = 24, padY = 18;
+      const plotW = W - padX * 2;
+      const plotH = H - padY * 2;
+
+      const pts = data.map((d, i) => {
+        const x = data.length === 1 ? W / 2 : padX + (i / (data.length - 1)) * plotW;
+        const y = padY + plotH - (d.score / s.maxScore) * plotH;
+        return { x, y, score: d.score, date: d.date.slice(5) };
+      });
+
+      const polyline = pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+      const circles = pts.map(p => `
+        <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.5" fill="${s.color}" stroke="#07090f" stroke-width="2" />
+        <text x="${p.x.toFixed(1)}" y="${(p.y - 8).toFixed(1)}" fill="#f8fafc" font-size="10" font-family="JetBrains Mono" text-anchor="middle">${p.score}</text>
+      `).join('');
+
+      container.innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" class="w-full h-full overflow-visible">
+          <line x1="${padX}" y1="${padY}" x2="${W - padX}" y2="${padY}" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 3" />
+          <line x1="${padX}" y1="${H - padY}" x2="${W - padX}" y2="${H - padY}" stroke="rgba(255,255,255,0.1)" />
+          ${data.length > 1 ? `<polyline fill="none" stroke="${s.color}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${polyline}" />` : ''}
+          ${circles}
+        </svg>
+      `;
+    }
+
+    window.deleteMock = function(id) {
+      state.mocks = state.mocks.filter(m => m.id !== id);
+      saveState();
+      renderMocksTab();
+      showToast('Запись удалена');
+    };
+
+    // =========================================================================
+    // 12. LIBRARY TAB
+    // =========================================================================
+    function renderLibraryTab() {
+      const q = (document.getElementById('libSearch').value || '').trim().toLowerCase();
+      const filtered = LIBRARY_PDFS.filter(f => {
+        if (libFilter !== 'all' && f.s !== libFilter) return false;
+        if (q && !f.t.toLowerCase().includes(q) && !SUBJECTS[f.s].name.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      const listEl = document.getElementById('libraryList');
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="bento-card p-5 text-center text-xs text-slate-500">Ничего не найдено</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(f => {
+        const s = SUBJECTS[f.s];
+        return `
+          <a href="${TG_BASE}${f.id}" target="_blank" rel="noopener noreferrer"
+             class="bento-card p-3.5 min-h-[54px] flex items-center justify-between gap-3 active:scale-[0.98] transition block">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5 mb-0.5">
+                <span class="w-1.5 h-1.5 rounded-full" style="background:${s.color}"></span>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">${s.name}</span>
+              </div>
+              <p class="text-xs font-semibold text-slate-100 truncate">${f.t}</p>
+            </div>
+            <span class="px-2.5 py-1.5 rounded-lg bg-white/[0.05] border border-white/10 text-[11px] font-bold shrink-0" style="color:${s.color}">TG ↗</span>
+          </a>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 13. NAVIGATION & EVENT BINDINGS
+    // =========================================================================
+    function renderAll() {
+      renderHeader();
+      renderTodayTab();
+      renderCalendarTab();
+      renderMocksTab();
+      renderLibraryTab();
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      ['today', 'calendar', 'mocks', 'library'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
+      });
+      document.querySelectorAll('#bottomNav .nav-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.tab === tab);
+      });
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('mockDate').value = toISO(new Date());
+
+      // Bottom Nav
+      document.querySelectorAll('#bottomNav .nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // Top Subject Filter Chips
+      document.querySelectorAll('#topSubjectFilters .subj-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const s = btn.dataset.subj;
+          const idx = state.activeSubjects.indexOf(s);
+          if (idx >= 0) {
+            if (state.activeSubjects.length === 1) {
+              showToast('Должен остаться хотя бы 1 предмет');
+              return;
+            }
+            state.activeSubjects.splice(idx, 1);
+          } else {
+            state.activeSubjects.push(s);
+          }
+          saveState();
+          scheduleMap = computeSchedule();
+          renderAll();
+        });
+      });
+
+      // Timer
+      document.getElementById('timerToggleBtn').addEventListener('click', toggleTimer);
+      document.getElementById('timerResetBtn').addEventListener('click', resetTimer);
+
+      // Day Prev / Next / Today
+      document.getElementById('prevDayBtn').addEventListener('click', () => {
+        const effStart = getEffectiveStartDate();
+        const prev = addDays(viewDate, -1);
+        if (prev >= effStart) {
+          viewDate = prev;
+          renderTodayTab();
+        } else {
+          showToast('Это первый день твоего графика');
+        }
+      });
+
+      document.getElementById('nextDayBtn').addEventListener('click', () => {
+        const next = addDays(viewDate, 1);
+        if (next <= END_DATE) {
+          viewDate = next;
+          renderTodayTab();
+        } else {
+          showToast('Это последний день графика');
+        }
+      });
+
+      document.getElementById('jumpTodayBtn').addEventListener('click', () => {
+        viewDate = getDefaultViewDate();
+        renderTodayTab();
+      });
+
+      // Shift Schedule Controls
+      document.getElementById('shiftScheduleBtn').addEventListener('click', () => shiftSchedule(1));
+      document.getElementById('unshiftBtn').addEventListener('click', () => shiftSchedule(-1));
+
+      // Calendar Month Navigation
+      document.getElementById('calPrevMonth').addEventListener('click', () => {
+        calMonth--;
+        if (calMonth < 0) { calMonth = 11; calYear--; }
+        if (calYear < 2026 || (calYear === 2026 && calMonth < 10)) {
+          calYear = 2026; calMonth = 10;
+        }
+        renderCalendarTab();
+      });
+
+      document.getElementById('calNextMonth').addEventListener('click', () => {
+        calMonth++;
+        if (calMonth > 11) { calMonth = 0; calYear++; }
+        if (calYear > 2027 || (calYear === 2027 && calMonth > 4)) {
+          calYear = 2027; calMonth = 4;
+        }
+        renderCalendarTab();
+      });
+
+      // Skipped Drawer
+      document.getElementById('openSkippedBtn').addEventListener('click', () => {
+        renderSkippedDrawer();
+        document.getElementById('skippedDrawer').classList.add('open');
+      });
+      document.getElementById('closeSkippedDrawer').addEventListener('click', () => {
+        document.getElementById('skippedDrawer').classList.remove('open');
+      });
+      document.getElementById('skippedDrawer').addEventListener('click', e => {
+        if (e.target.id === 'skippedDrawer') e.target.classList.remove('open');
+      });
+
+      // Mocks Form
+      document.getElementById('mockSubject').addEventListener('change', updateMockPreview);
+      document.getElementById('mockScore').addEventListener('input', updateMockPreview);
+      document.getElementById('addMockBtn').addEventListener('click', () => {
+        const subj = document.getElementById('mockSubject').value;
+        const score = parseInt(document.getElementById('mockScore').value, 10);
+        const date = document.getElementById('mockDate').value || toISO(new Date());
+        const max = SUBJECTS[subj].maxScore;
+        if (isNaN(score) || score < 0 || score > max) {
+          showToast(`Введи балл от 0 до ${max}`);
+          return;
+        }
+        const grade = calcGrade(subj, score);
+        state.mocks.push({ id: String(Date.now()), subj, date, score, grade });
+        saveState();
+        document.getElementById('mockScore').value = '';
+        document.getElementById('mockGradePreview').textContent = '';
+        chartSubj = subj;
+        updateChartFilterUI();
+        renderMocksTab();
+        showToast(`Пробник сохранён! Оценка: «${grade}»`);
+      });
+
+      // Chart Subject Filter
+      function updateChartFilterUI() {
+        document.querySelectorAll('#chartFilterBtns button').forEach(b => {
+          const active = b.dataset.chartSubj === chartSubj;
+          b.className = active
+            ? 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#00e5ff] text-[#07090f]'
+            : 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white/[0.05] text-slate-400';
+        });
+      }
+      document.querySelectorAll('#chartFilterBtns button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          chartSubj = btn.dataset.chartSubj;
+          updateChartFilterUI();
+          renderMockChart();
+        });
+      });
+
+      // Library Search & Filter
+      document.getElementById('libSearch').addEventListener('input', renderLibraryTab);
+      document.querySelectorAll('#libFilterChips button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          libFilter = btn.dataset.libFilter;
+          document.querySelectorAll('#libFilterChips button').forEach(b => {
+            b.className = 'min-h-[36px] px-3.5 rounded-xl text-xs font-bold bg-white/[0.05] text-slate-300 shrink-0';
+          });
+          btn.className = 'min-h-[36px] px-3.5 rounded-xl text-xs font-bold bg-[#00e5ff] text-[#07090f] shrink-0';
+          renderLibraryTab();
+        });
+      });
+
+      renderAll();
+    });
+  </script>
+</body>
+</html>
+```
